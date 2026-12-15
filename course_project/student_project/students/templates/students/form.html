@@ -1,0 +1,21 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<h3>{{ title }}</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn">
+        Save Student
+    </button>
+
+    <a href="{% url 'student_list' %}" class="btn delete">
+        Cancel
+    </a>
+</form>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<h3>Delete Student</h3>
+
+<p>
+    Are you sure you want to delete
+    <b>{{ student.name }}</b>?
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn delete">
+        Yes, Delete
+    </button>
+
+    <a href="{% url 'student_list' %}" class="btn">
+        Cancel
+    </a>
+</form>
+
+{% endblock %}
+
+
+#python manage.py migrate
+#python manage.py runserver

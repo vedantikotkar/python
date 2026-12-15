@@ -1,0 +1,60 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+
+<h2>Available Courses</h2>
+
+{% if user.is_staff %}
+    <a href="{% url 'course_add' %}" class="btn success">
+        + Add Course
+    </a>
+{% endif %}
+
+{% for course in courses %}
+
+<div class="card">
+
+    <h3>{{ course.title }}</h3>
+
+    <p>{{ course.description }}</p>
+
+    <p>
+        <b>Fees:</b> ₹{{ course.fees }}
+    </p>
+
+    {% if course.id in enrolled_ids %}
+        <button class="btn success" disabled>
+            Enrolled
+        </button>
+    {% else %}
+        <form method="post"
+              action="{% url 'enroll' course.id %}"
+              style="display:inline">
+            {% csrf_token %}
+            <button type="submit" class="btn">
+                Enroll
+            </button>
+        </form>
+    {% endif %}
+
+    {% if user.is_staff %}
+        <a href="{% url 'course_edit' course.id %}"
+           class="btn success">
+            Edit
+        </a>
+
+        <a href="{% url 'course_delete' course.id %}"
+           class="btn danger">
+            Delete
+        </a>
+    {% endif %}
+
+</div>
+
+{% empty %}
+
+<p>No courses available.</p>
+
+{% endfor %}
+
+{% endblock %}
